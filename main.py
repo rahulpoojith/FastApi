@@ -1,4 +1,4 @@
-from fastapi import FastAPI, status
+from fastapi import FastAPI, status, HTTPException
 from pydantic import BaseModel, Field, EmailStr, field_validator
 
 app = FastAPI() 
@@ -102,3 +102,18 @@ def create_user(user: UserCreate):
     }
     return new_user
 
+
+users = {
+    1: {"username": "rahul", "email": "rahul@example.com"},
+    2: {"username": "sam", "email": "sam@example.com"}
+}
+
+
+@app.get("/users/{user_id}")
+def get_user(user_id: int):
+
+    if user_id not in users:
+        raise HTTPException(
+            status_code=404,
+            detail="User not found"
+        )
